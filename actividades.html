@@ -1,115 +1,74 @@
-<!DOCTYPE html> 
+<!doctype html>
 <html lang="es">
-<head> 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y35FK8S7WH"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-Y35FK8S7WH');
-</script>
-    <meta charset="UTF-8">
-    <title>CAS Autismo La Pintana</title>
-    <link rel="stylesheet" href="Styles.css">
-    <link rel="icon" href="imagenes retocadas/hero.webp" type="image/webp">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-<body>
-        <div class="overlay"></div>
-    
-        <div class="barra-de-navegacion">
-            <a href="index.html">
-                <img class="logo" src="Imagenes/CAS.jpg" alt="Logo CAS Autismo La Pintana">
-            </a>
-        <div class="hamburguesa">  
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffafd">
+  <meta name="description" content="Revive las actividades y encuentros de la comunidad del Centro de Acción Social Autismo La Pintana.">
+  <title>Actividades de la comunidad | CAS Autismo La Pintana</title>
+  <link rel="icon" href="Imagenes/CAS.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Styles-v2.css">
+  <link rel="stylesheet" href="Styles-activities.css">
+  <script src="script-v2.js" defer></script>
+  <script src="actividades.js" defer></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y35FK8S7WH"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y35FK8S7WH');</script>
+</head>
+<body class="activities-page">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header" id="inicio">
+    <div class="topline"><span>Un espacio de encuentro, apoyo y comunidad en La Pintana</span><a href="https://www.instagram.com/autismo_lapintana/" target="_blank" rel="noreferrer">Síguenos en Instagram <span aria-hidden="true">↗</span></a></div>
+    <nav class="nav wrap" aria-label="Navegación principal">
+      <a class="brand" href="index.html" aria-label="CAS Autismo La Pintana, inicio"><img src="Imagenes/CAS.jpg" alt=""><span><b>CAS</b><small>Autismo La Pintana</small></span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <div class="nav-item"><a class="nav-main-link" href="index.html#nosotros">Quiénes somos</a><button class="submenu-toggle" type="button" aria-label="Ver opciones de Quiénes somos" aria-expanded="false">⌄</button><ul class="nav-submenu"><li><a href="index.html#nosotros">Nuestra historia</a></li><li><a href="historia.html">Historia completa <span aria-hidden="true">↗</span></a></li><li><a href="index.html#valores">Nuestros valores</a></li></ul></div>
+        <div class="nav-item"><a class="nav-main-link" href="index.html#servicios">Servicios</a><button class="submenu-toggle" type="button" aria-label="Ver opciones de Servicios" aria-expanded="false">⌄</button><ul class="nav-submenu"><li><a href="fonoaudiologia.html">Fonoaudiología</a></li><li><a href="terapiaocupacional.html">Terapia ocupacional</a></li><li><a href="kinesiologia.html">Kinesiología</a></li><li><a href="psicologia.html">Psicología</a></li><li><a href="ados.html">Evaluación ADOS-2</a></li><li><a href="#galeria">Talleres y actividades</a></li></ul></div>
+        <div class="nav-item"><a class="nav-main-link" href="index.html#equipo">Equipo</a><button class="submenu-toggle" type="button" aria-label="Ver opciones de Equipo" aria-expanded="false">⌄</button><ul class="nav-submenu"><li><a href="index.html#equipo">Conoce a los terapeutas</a></li><li><a href="index.html#servicios">Especialidades del centro</a></li></ul></div>
+        <div class="nav-item"><a class="nav-main-link" href="index.html#comunidad">Comunidad</a><button class="submenu-toggle" type="button" aria-label="Ver opciones de Comunidad" aria-expanded="false">⌄</button><ul class="nav-submenu"><li><a href="#galeria">Últimas actividades</a></li><li><a href="index.html#recursos">Recursos para la comunidad</a></li><li><a href="index.html#recursos-padres">Recursos para padres</a></li><li><a href="index.html#preguntas-frecuentes">Preguntas frecuentes</a></li></ul></div>
+        <div class="nav-item nav-item-cta"><a class="nav-cta" href="index.html#contacto">Hablemos <span aria-hidden="true">↗</span></a><button class="submenu-toggle" type="button" aria-label="Ver opciones de contacto" aria-expanded="false">⌄</button><ul class="nav-submenu"><li><a href="https://wa.me/56927653017" target="_blank" rel="noreferrer">Escríbenos por WhatsApp <span aria-hidden="true">↗</span></a></li><li><a href="index.html#ubicacion">Cómo llegar</a></li><li><a href="https://www.instagram.com/autismo_lapintana/" target="_blank" rel="noreferrer">Instagram <span aria-hidden="true">↗</span></a></li></ul></div>
+      </div>
+    </nav>
+  </header>
 
-            ☰
-
+  <main id="contenido">
+    <section class="activities-hero">
+      <div class="wrap activities-hero-grid">
+        <div class="activities-hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Comunidad CAS · La Pintana</p>
+          <h1>Momentos que nos unen<br><em>y nos hacen comunidad.</em></h1>
+          <p>Celebraciones, encuentros y experiencias compartidas que forman parte de la vida del centro. Recorre estos recuerdos a través de sus imágenes y fechas.</p>
+          <a class="button button-dark" href="#galeria">Explorar actividades <span aria-hidden="true">↓</span></a>
         </div>
+        <div class="activities-hero-visual"><img src="actividades v2/fiestas-patrias (34).webp" alt="Encuentro de Fiestas Patrias de la comunidad CAS" fetchpriority="high"><span><small>Recuerdos CAS</small><b>Compartir, celebrar, acompañar</b></span></div>
+      </div>
+    </section>
 
-        <div class="menu">
-            <div class="cerrar">✕</div>
-                <a href="https://wa.me/56927653017" target="_blank"><img src="Imagenes/whatsapp.svg" alt="Whatsapp" width="20"> Whatsapp </a>
-                <a href="https://www.instagram.com/autismo_lapintana/" target="_blank"><img src="Imagenes/instagram.svg" alt="Instagram" width="20"> Instagram</a>
-            </div>
+    <section class="activity-gallery section-pad" id="galeria" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">Nuestra comunidad en acción</p><h2 id="gallery-title">Actividades y encuentros</h2></div><p>Usa las flechas o las miniaturas para recorrer cada actividad y descubrir cuándo se realizó.</p></div>
+        <div class="activity-viewer">
+          <div class="activity-photo-stage">
+            <img id="fotoPrincipal" src="actividades v2/fiestas-patrias (1).webp" alt="Actividad de la comunidad CAS">
+            <span class="activity-counter" id="contador" aria-live="polite"></span>
+            <button class="activity-arrow activity-arrow--previous" id="anterior" type="button" aria-label="Ver foto anterior">←</button>
+            <button class="activity-arrow activity-arrow--next" id="siguiente" type="button" aria-label="Ver foto siguiente">→</button>
+          </div>
+          <div class="activity-details">
+            <div class="activity-date-block"><span class="activity-date-icon" aria-hidden="true">◷</span><span><small>Fecha de la actividad</small><b id="fechaActividad">Septiembre 2026</b></span></div>
+            <div class="activity-title-block"><p class="eyebrow">Un recuerdo para compartir</p><h2 id="tituloActividad">Celebración Fiestas Patrias</h2></div>
+          </div>
         </div>
+        <div class="thumbnail-heading"><div><p class="eyebrow">Galería de fotos</p><p>Selecciona una imagen para verla en grande</p></div><span>Las miniaturas corresponden a la actividad seleccionada</span></div>
+        <div id="miniaturas" class="activity-thumbnails" role="group" aria-label="Fotos de la actividad seleccionada"></div>
+      </div>
+    </section>
+  </main>
 
-<section class="galeria">
-
-    <h1>Galeria actividades CAS</h1>
-
-
-<div class="visor">
-
-    <img id="fotoPrincipal">
-
-<div class="infoFoto">
-
-    <div class="info-superior">
-
-        <h2 id="tituloActividad"></h2>
-
-        <span id="contador"></span>
-
-    </div>
-
-    <p id="fechaActividad"></p>
-
-</div>
-
-    <button id="anterior">❮</button>
-
-    <button id="siguiente">❯</button>
-
-</div>
-
-    <div id="miniaturas" class="miniaturas"></div>
-
-
-
-</section>
-
-<script src="actividades.js"></script>
-
+  <a class="floating-booking" href="https://wa.me/56927653017?text=Hola%2C%20quisiera%20reservar%20una%20hora%20de%20terapia." target="_blank" rel="noreferrer" aria-label="Reserva tu hora de terapia por WhatsApp"><img src="imagenes retocadas/lumi.webp" alt="" aria-hidden="true"><span><small>CAS · La Pintana</small><b>Reserva tu hora</b><em>de terapia <span aria-hidden="true">↗</span></em></span></a>
+  <footer class="footer" id="contacto"><div class="wrap footer-main"><a class="brand footer-brand" href="index.html#inicio"><img src="Imagenes/CAS.jpg" alt=""><span><b>CAS</b><small>Autismo La Pintana</small></span></a><p>Una comunidad que acompaña<br>con respeto, cariño y compromiso.</p><div class="footer-links"><a href="https://www.instagram.com/autismo_lapintana/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://wa.me/56927653017" target="_blank" rel="noreferrer">WhatsApp ↗</a></div></div><div class="wrap footer-bottom"><span>© <span id="year">2026</span> Centro de Acción Social Autismo La Pintana</span><a href="#inicio">Volver arriba ↑</a></div></footer>
 </body>
-
-<footer>
-
-    <div class="footer-superior">
-
-        <div class="footer-logo">
-            <img src="Imagenes/CAS.jpg">
-        </div>
-
-        <div class="footer-contacto">
-            <h3>Contacto</h3>
-            <a href="https://maps.app.goo.gl/pYx7hVvCc6mJCyfG6"
-target="_blank">
-📍 José Manuel Balmaceda 1231
-</a>
-            <a href="https://wa.me/56927653017" target="_blank">📱 +56 9 27653017</a>
-        </div>
-
-<div class="footer-redes">
-    <h3>Redes Sociales</h3>
-
-    <a href="https://www.instagram.com/autismo_lapintana/" target="_blank">
-        📷 Instagram
-    </a>
-
-    <a href="https://wa.me/56927653017" target="_blank">
-        💬 WhatsApp
-    </a>
-</div>
-    </div>
-
-    <div class="footer-copy">
-        © 2026 CAS Autismo La Pintana | Desarrollado por Diego Bustamante Silva
-    </div>
-
-</footer>
-</html> 
+</html>
