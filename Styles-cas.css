@@ -1,0 +1,71 @@
+:root{
+  --cas-ink:#26304b;
+  --cas-muted:#596477;
+  --cas-paper:#fffafd;
+  --cas-pink:#ec3e93;
+  --cas-pink-deep:#c91f7b;
+  --cas-orange:#ff8738;
+  --cas-orange-deep:#b94d13;
+  --cas-yellow:#ffcf32;
+  --cas-teal:#24c4b9;
+  --cas-teal-deep:#087e80;
+  --cas-blue:#268fd2;
+  --cas-purple:#8753c7;
+  --cas-purple-deep:#6841a1;
+}
+
+html{scroll-padding-top:100px}
+body{background:var(--cas-paper);color:var(--cas-ink);font-family:"DM Sans",sans-serif}
+h1,h2,h3,h4{color:var(--cas-ink);font-family:Nunito,sans-serif}
+p{color:var(--cas-muted)}
+
+.barra-de-navegacion{position:sticky;top:0;z-index:1000;margin-top:0;background:#fff;box-shadow:0 5px 20px #26304b12;border-bottom:4px solid transparent;border-image:linear-gradient(90deg,var(--cas-pink),var(--cas-orange),var(--cas-yellow),var(--cas-teal),var(--cas-blue),var(--cas-purple)) 1}
+.logo{border:3px solid #f7c5e0;box-shadow:0 2px 9px #26304b1a}
+.menu a{background:#f5eafb;color:var(--cas-purple-deep);font-weight:700}
+.menu a:hover,.menu a.boton-activo{background:var(--cas-pink-deep);color:#fff}
+.hamburguesa,.cerrar{color:var(--cas-purple-deep)}
+
+.badge-actividad{background:#d9f5f0;color:var(--cas-teal-deep);font-weight:800}
+.fonoaudiologia,.fonoaudiologo{background:#e1f8f2;color:var(--cas-teal-deep)}
+.kinesiologia,.kinesiologo{background:#e5f6fb;color:#176b9a}
+.terapia-ocupacional,.terapeuta-ocupacional{background:#fff0e2;color:var(--cas-orange-deep)}
+.psicologia,.psicologo{background:#f1e8fb;color:var(--cas-purple-deep)}
+.ados{background:#ffe8f2;color:var(--cas-pink-deep)}
+.actividades,.terapias{border-color:#ece4ed}
+.fonoaudiologia:hover,.fonoaudiologo:hover,.kinesiologia:hover,.kinesiologo:hover,.terapia-ocupacional:hover,.terapeuta-ocupacional:hover,.psicologia:hover,.psicologo:hover,.ados:hover,.actividad-card:hover{filter:saturate(1.08);box-shadow:0 12px 28px #26304b18}
+
+.card-quienes{background:#fff;border:1px solid #f0e3ec;border-radius:24px;box-shadow:0 14px 38px #46325412}
+.card-quienes.invertida{background:#f0fbfa}
+.titulo-especialidad{color:var(--cas-pink-deep)}
+.areas-fono span{background:#f4eafb;color:var(--cas-purple-deep);font-weight:700}
+.boton-principal,.cta,#btnHistoria,.ver-mas-actividades a{border:0;border-radius:999px;background:var(--cas-pink-deep);color:#fff;font-weight:800;box-shadow:0 7px 18px #c91f7b26}
+.boton-principal:hover,.cta:hover,#btnHistoria:hover,.ver-mas-actividades a:hover{background:var(--cas-purple-deep);color:#fff}
+
+.testimonios{background:#eef9fc}
+.card-testimonio{border-top-color:var(--cas-purple)}
+.estrellas{color:#c58a00}
+.galeria h1{color:var(--cas-purple-deep)}
+.infoFoto{background:linear-gradient(0deg,#29254edb,#29254e20);color:#fff}
+#tituloActividad,#fechaActividad{color:#fff}
+.visor button,.anterior,.siguiente{background:var(--cas-teal-deep);border-color:#fff;color:#fff}
+.visor button:hover,.anterior:hover,.siguiente:hover{background:var(--cas-pink-deep)}
+.actividad-destacada,.actividad-card{border:1px solid #f0e3ec;border-radius:20px;background:#fff;box-shadow:0 12px 30px #26304b10}
+.actividad-destacada{border-top:5px solid var(--cas-teal)}
+.actividad-card:nth-child(3n+1){border-top:4px solid var(--cas-pink)}
+.actividad-card:nth-child(3n+2){border-top:4px solid var(--cas-orange)}
+.actividad-card:nth-child(3n){border-top:4px solid var(--cas-blue)}
+.miniatura{border:3px solid transparent;border-radius:10px}
+.miniatura:hover,.miniatura.activa{border-color:var(--cas-pink)}
+
+footer{position:relative;overflow:hidden;background:linear-gradient(125deg,#30305e 0%,#473176 55%,#5d358a 100%);color:#fff}
+footer:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--cas-pink) 0 18%,var(--cas-orange) 18% 34%,var(--cas-yellow) 34% 50%,var(--cas-teal) 50% 67%,var(--cas-blue) 67% 83%,var(--cas-purple) 83% 100%)}
+footer h3{color:#ffe18b}
+.footer-contacto a,.footer-redes a{color:#fff}
+.footer-contacto a:hover,.footer-redes a:hover{color:#ffe18b}
+.footer-copy{border-color:#ffffff35;color:#e5dff0}
+
+@media(max-width:768px){
+  .barra-de-navegacion{padding:12px 18px}
+  .card-quienes{width:calc(100% - 28px);padding:18px;border-radius:20px}
+  footer{padding:38px 20px 24px}
+}

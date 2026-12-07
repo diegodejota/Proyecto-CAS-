@@ -1,96 +1,4 @@
-console.log("Javascript conectado correctamente");
-
-const hamburguesa = document.querySelector(".hamburguesa");
-
-const menu = document.querySelector(".menu");
-
-const cerrar = document.querySelector(".cerrar");
-
-const enlaces = document.querySelectorAll(".menu a");
-
-const overlay = document.querySelector(".overlay");
-
-const slides = document.querySelectorAll(".slide");
-
-const carrusel = document.querySelector(".terapeutas");
-
-const ventanaCarrusel = document.querySelector(".ventana-carrusel");
-
-const btnAnterior = document.querySelector(".anterior");
-
-const btnSiguiente = document.querySelector(".siguiente");
-
-let posicion = 0;
-let autoplay;
-
-let indice = 0;
-
-const heroImagen = document.querySelector(".slide");
-
-const heroTitulo = document.getElementById("hero-titulo");
-
-const heroTexto = document.getElementById("hero-texto");
-
-const heroBoton = document.getElementById("hero-boton");
-
-
-const noticias = [
-
-{
-    imagen: "imagenes retocadas/hero.webp",
-    titulo: "CAS Autismo La Pintana",
-    texto: "Cada paso es un logro, cada proceso tiene su ritmo.",
-    boton: "Contáctanos",
-    link: "https://wa.me/56927653017"
-},
-
-{
-    imagen: "imagenes retocadas/apadrinamiento.webp",
-    titulo: "Apadrina una terapia",
-    texto: "Con tu aporte ayudas a que niños y niñas accedan a terapias especializadas y continúen su proceso de desarrollo.",
-    boton: "Quiero ayudar",
-    link: "#"
-},
-
-{
-    imagen: "imagenes retocadas/agendas.webp",
-    titulo: "Agendas terapéuticas CAS",
-    texto: "Conoce nuestras agendas terapéuticas, diseñadas para acompañar a nuestros usuarios y sus familias en su proceso de desarrollo. Llevate una por un aporte voluntario.",
-    boton: "Quiero una agenda",
-    link: "#"
-},
-
-{
-    imagen: "imagenes retocadas/voluntarios2.webp",
-    titulo: "Voluntariado UGM",
-    texto: "Agradecemos a la universidad Gabriela Mistral por su apoyo en la realización de actividades de voluntariado, quienes permitieron mejorar nuestra fachada y generar un espacio de encuentro y aprendizaje.",
-    boton: "Ver más",
-    link: "#"
-},
-
-{
-    imagen: "imagenes retocadas/habilidades-sociales.webp",
-    titulo: "Taller de habilidades sociales",
-    texto: "Espacios grupales diseñados para fortalecer la comunicación, interacción y autonomía de nuestros usuarios.",
-    boton: "Conocer más",
-    link: "#actividades"
-},
-{
-    imagen: "imagenes retocadas/Huerto.webp",
-    titulo: "Taller de Huerto",
-    texto: "Actividad dirigidas a padres con el objetivo de embellecer nuestro centro y generar un espacio de encuentro y aprendizaje.",
-    boton: "Conocer más",
-    link: "#terapias"
-},
-{
-    imagen: "imagenes retocadas/arreglos.webp",
-    titulo: "Seguimos mejorando nuestro centro",
-    texto: "Se han realizado multiples arreglos en nuestro centro, con el objetivo de brindar un mejor servicio a nuestros usuarios y sus familias.",
-}
-
-];
-
-
+// Galería de actividades CAS: imágenes agrupadas por evento y fecha.
 const actividades = [
 
 {
@@ -269,12 +177,60 @@ let fotoActual = 0;
 
 const titulo = document.getElementById("tituloActividad");
 const fecha = document.getElementById("fechaActividad");
-const descripcion = document.getElementById("descripcionActividad");
 const imagen = document.getElementById("fotoPrincipal");
 const contador = document.getElementById("contador");
 const btnAnteriorGaleria = document.getElementById("anterior");
 const btnSiguienteGaleria = document.getElementById("siguiente");
 const miniaturas = document.getElementById("miniaturas");
+let temporizadorTransicion;
+
+let arrastreMiniaturas = null;
+let bloquearClickPosteriorAlArrastre = false;
+let temporizadorClickPosteriorAlArrastre;
+miniaturas.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    arrastreMiniaturas = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startScroll: miniaturas.scrollLeft,
+        moved: false
+    };
+    miniaturas.classList.add("is-dragging");
+});
+
+window.addEventListener("pointermove", (event) => {
+    if (!arrastreMiniaturas || event.pointerId !== arrastreMiniaturas.pointerId) return;
+    const delta = event.clientX - arrastreMiniaturas.startX;
+    if (Math.abs(delta) > 8) arrastreMiniaturas.moved = true;
+    if (arrastreMiniaturas.moved) {
+        event.preventDefault();
+        miniaturas.scrollLeft = arrastreMiniaturas.startScroll - delta;
+    }
+});
+
+function terminarArrastreMiniaturas(event) {
+    if (!arrastreMiniaturas || event.pointerId !== arrastreMiniaturas.pointerId) return;
+    miniaturas.classList.remove("is-dragging");
+    if (arrastreMiniaturas.moved) {
+        bloquearClickPosteriorAlArrastre = true;
+        window.clearTimeout(temporizadorClickPosteriorAlArrastre);
+        temporizadorClickPosteriorAlArrastre = window.setTimeout(() => {
+            bloquearClickPosteriorAlArrastre = false;
+        }, 250);
+    }
+    arrastreMiniaturas = null;
+}
+
+window.addEventListener("pointerup", terminarArrastreMiniaturas);
+window.addEventListener("pointercancel", terminarArrastreMiniaturas);
+miniaturas.addEventListener("click", (event) => {
+    if (bloquearClickPosteriorAlArrastre) {
+        event.preventDefault();
+        event.stopPropagation();
+        bloquearClickPosteriorAlArrastre = false;
+        window.clearTimeout(temporizadorClickPosteriorAlArrastre);
+    }
+}, true);
 
 function mostrarFoto(){
 
@@ -283,7 +239,16 @@ function mostrarFoto(){
     titulo.textContent = actividad.titulo;
     fecha.textContent = actividad.fecha;
 
+    window.clearTimeout(temporizadorTransicion);
+    imagen.classList.remove("is-changing");
+    void imagen.offsetWidth;
+    imagen.classList.add("is-changing");
     imagen.src = actividad.imagenes[fotoActual];
+    imagen.alt = `${actividad.titulo} · ${actividad.fecha}`;
+
+    temporizadorTransicion = window.setTimeout(() => {
+        imagen.classList.remove("is-changing");
+    }, 320);
 
 contador.textContent =
     (obtenerIndiceGlobal() + 1) + " / " + totalFotos;
@@ -292,11 +257,18 @@ contador.textContent =
 
 actividad.imagenes.forEach((ruta, indice) => {
 
-    const mini = document.createElement("img");
+    const mini = document.createElement("button");
+    mini.type = "button";
+    mini.classList.add("activity-thumbnail");
+    mini.setAttribute("aria-label", `Ver foto ${indice + 1} de ${actividad.titulo}`);
+    mini.setAttribute("aria-pressed", String(indice === fotoActual));
 
-    mini.src = ruta;
-
-    mini.classList.add("miniatura");
+    const miniImagen = document.createElement("img");
+    miniImagen.src = ruta;
+    miniImagen.alt = "";
+    miniImagen.loading = "lazy";
+    miniImagen.draggable = false;
+    mini.appendChild(miniImagen);
 
     if(indice === fotoActual){
         mini.classList.add("activa");
@@ -370,197 +342,10 @@ if(fotoActual > 0){
 btnAnteriorGaleria.addEventListener("click", anterior);
 btnSiguienteGaleria.addEventListener("click", siguiente);
 
+document.addEventListener("keydown", (event) => {
+    if (event.target.closest("a, button, input, textarea, select, [contenteditable='true']")) return;
+    if (event.key === "ArrowLeft") anterior();
+    if (event.key === "ArrowRight") siguiente();
+});
+
 mostrarFoto();
-
-
-
-
-
-hamburguesa.addEventListener("click", function(){
-
-    menu.classList.toggle("activo");
-    overlay.classList.toggle("activo");
-
-});
-
-cerrar.addEventListener("click", function(){
-
-    menu.classList.remove("activo");
-    overlay.classList.remove("activo");
-
-});
-
-enlaces.forEach(function(enlace){
-
-    enlace.addEventListener("click", function(){
-
-        menu.classList.remove("activo");
-        overlay.classList.remove("activo");
-
-    });
-
-});
-
-if (heroImagen) {
-
-function cambiarSlide(){
-
-    console.log("cambiando slide");
-
-    heroImagen.style.opacity = "0";
-
-    setTimeout(function(){
-
-        indice++;
-
-        if(indice >= noticias.length){
-            indice = 0;
-        }
-
-        heroImagen.src = noticias[indice].imagen;
-
-        heroTitulo.textContent = noticias[indice].titulo;
-
-        heroTexto.textContent = noticias[indice].texto;
-
-        if (noticias[indice].boton) {
-
-        heroBoton.textContent = noticias[indice].boton;
-        heroBoton.href = noticias[indice].link;
-        heroBoton.style.display = "inline-block";
-
-        } else {
-
-        heroBoton.style.display = "none";
-
-}   
-
-        heroImagen.style.opacity = "1";
-
-    },500);
-
-}}
-
-setInterval(cambiarSlide, 8000);
-
-
-// =====================
-// Carrusel terapeutas
-// =====================
-
-if (carrusel && ventanaCarrusel) {
-
-
-    const anchoTarjeta =
-    document.querySelector(".terapeuta").offsetWidth + 20;
-
-const totalTarjetas = document.querySelectorAll(".terapeuta").length;
-
-const anchoVentana = document.querySelector(".ventana-carrusel").clientWidth;
-
-const maximo =
-    carrusel.scrollWidth -
-    document.querySelector(".ventana-carrusel").clientWidth + 20;
-
-btnSiguiente.addEventListener("click", function(){
-
-    posicion += anchoTarjeta;
-
-if(posicion > maximo){
-
-    if(posicion - anchoTarjeta < maximo){
-
-        posicion = maximo;
-
-    }else{
-
-        posicion = 0;
-
-    }
-
-}
-
-    carrusel.style.transform = `translateX(-${posicion}px)`;
-
-    iniciarAutoplay();
-
-});
-
-btnAnterior.addEventListener("click", function(){
-
-    posicion -= anchoTarjeta;
-
-if(posicion < 0){
-
-    if(posicion + anchoTarjeta > 0){
-
-        posicion = 0;
-
-    }else{
-
-        posicion = maximo;
-
-    }
-
-}
-
-    carrusel.style.transform = `translateX(-${posicion}px)`;
-
-    iniciarAutoplay();
-
-});
-
-function moverCarrusel(){
-
-    function reiniciarAutoplay(){
-
-    clearInterval(autoplay);
-
-    autoplay = setInterval(moverCarrusel, 8000);
-
-}
-
-    posicion += 240;
-
-    const maximo =
-        carrusel.scrollWidth -
-        document.querySelector(".ventana-carrusel").clientWidth;
-
-    if(posicion > maximo){
-
-        posicion = 0;
-
-    }
-
-    carrusel.style.transform = `translateX(-${posicion}px)`;
-
-}
-
-function iniciarAutoplay(){
-
-    clearTimeout(autoplay);
-
-    autoplay = setTimeout(function(){
-
-        moverCarrusel();
-
-        iniciarAutoplay();
-
-    }, 6000);
-
-}
-
-iniciarAutoplay();
-}
-
-function abrirWhatsApp(mensaje){
-
-    const numero = "56927653017";
-
-    window.open(
-        `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`,
-        "_blank"
-    );
-
-}
-

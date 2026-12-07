@@ -1,0 +1,66 @@
+.specialty-page{--specialty-accent:var(--cas-teal-deep);--specialty-soft:#e1f8f2;--specialty-wash:#f3fcfa;--specialty-glow:#c7f0e9}
+.specialty-ocupacional{--specialty-accent:var(--cas-orange-deep);--specialty-soft:#fff0e2;--specialty-wash:#fff8f1;--specialty-glow:#ffe0c2}
+.specialty-psicologia{--specialty-accent:var(--cas-purple-deep);--specialty-soft:#f1e8fb;--specialty-wash:#faf6fe;--specialty-glow:#e6d5f6}
+.specialty-kinesiologia{--specialty-accent:#176b9a;--specialty-soft:#e5f6fb;--specialty-wash:#f3fbfd;--specialty-glow:#ccecf5}
+.specialty-ados{--specialty-accent:var(--cas-pink-deep);--specialty-soft:#ffe8f2;--specialty-wash:#fff5fa;--specialty-glow:#ffd2e7}
+.specialty-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(380px,.98fr);align-items:center;gap:clamp(35px,6vw,82px);width:min(1160px,calc(100% - 48px));min-height:560px;margin:30px auto 0;padding:clamp(34px,5vw,66px);overflow:hidden;border-radius:36px;background:var(--specialty-wash)}
+.specialty-hero:before{content:"";position:absolute;z-index:-1;right:-110px;top:-140px;width:390px;height:390px;border-radius:50%;background:var(--specialty-glow);opacity:.7}
+.specialty-copy{position:relative;z-index:1;max-width:570px}
+.specialty-page .specialty-copy .eyebrow{color:var(--specialty-accent)}
+.specialty-copy .eyebrow-dot{background:var(--cas-orange)}
+.specialty-copy h1{margin:0 0 20px;color:var(--ink);font:900 clamp(42px,5.2vw,68px)/1.04 Nunito,sans-serif;letter-spacing:-.05em}
+.specialty-description{max-width:540px;margin:0;color:var(--muted);font-size:15px;line-height:1.9}
+.specialty-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:27px}
+.specialty-note{display:flex;align-items:center;gap:12px;max-width:440px;margin-top:38px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--specialty-accent) 18%,transparent)}
+.specialty-note>span{display:grid;place-items:center;flex:0 0 39px;height:39px;border-radius:14px;background:var(--specialty-soft);color:var(--specialty-accent);font-size:21px}
+.specialty-note p{margin:0;color:var(--muted);font-size:11px;line-height:1.65}
+.specialty-visual{position:relative;z-index:1;min-width:0;padding:0 0 26px 24px}
+.specialty-visual:before{content:"";position:absolute;inset:22px 0 0 48px;border:2px solid var(--specialty-accent);border-radius:44% 56% 49% 51%/47% 42% 58% 53%;opacity:.24;transform:rotate(5deg)}
+.specialty-visual>img{position:relative;width:100%;height:395px;border-radius:44% 56% 49% 51%/47% 42% 58% 53%;object-fit:cover;object-position:center;box-shadow:0 24px 60px #26304b20}
+.specialty-visual>span{position:absolute;left:0;bottom:0;display:grid;gap:2px;padding:12px 17px;border:1px solid #ffffff;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 10px 28px #26304b15;transform:rotate(-2deg)}
+.specialty-visual>span small{color:var(--specialty-accent);font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.specialty-visual>span b{font:800 13px Nunito,sans-serif}
+.specialty-color-orbit{position:absolute;z-index:-1;right:45%;bottom:-210px;width:310px;height:310px;border:34px solid #ffffffa8;border-radius:50%;pointer-events:none}
+.specialty-focus{padding-top:76px;padding-bottom:76px;background:#fff}
+.specialty-focus-card{display:grid;grid-template-columns:minmax(270px,.88fr) minmax(0,1.12fr);align-items:center;gap:clamp(32px,6vw,76px);padding:24px;border:1px solid #ece8ee;border-radius:30px;background:#fff;box-shadow:0 16px 42px #26304b0c}
+.specialty-focus-image{position:relative;min-width:0}
+.specialty-focus-image img{width:100%;height:370px;border-radius:22px;object-fit:cover;object-position:center}
+.specialty-focus-number{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:999px;background:#fff;color:var(--specialty-accent);font:900 12px Nunito,sans-serif;box-shadow:0 5px 14px #26304b17}
+.specialty-focus-number i{color:var(--muted);font:700 10px "DM Sans",sans-serif;font-style:normal}
+.specialty-focus-copy{padding:16px 18px 16px 0}
+.specialty-focus-copy .eyebrow{color:var(--specialty-accent)}
+.specialty-focus-copy h2{margin:0 0 16px;font:900 clamp(29px,3.6vw,43px)/1.12 Nunito,sans-serif;letter-spacing:-.04em}
+.specialty-focus-copy>p:not(.eyebrow){margin:0;color:var(--muted);font-size:14px;line-height:1.9}
+.specialty-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}
+.specialty-pill{display:inline-flex;align-items:center;min-height:34px;padding:7px 12px;border:1px solid color-mix(in srgb,var(--specialty-accent) 13%,white);border-radius:999px;background:var(--specialty-soft);color:var(--specialty-accent);font-size:11px;font-weight:800}
+.specialty-team{overflow:hidden;background:var(--specialty-wash)}
+.specialty-team .eyebrow{color:var(--specialty-accent)}
+.specialty-team .team-photo{height:292px;background:var(--specialty-soft)}
+.specialty-team .team-photo img{object-fit:contain;background:var(--specialty-soft)}
+.team-static-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:20px;margin-top:30px}
+.team-static-grid>.team-card{width:100%;max-width:360px;min-width:0;justify-self:stretch;flex:none;border-color:color-mix(in srgb,var(--specialty-accent) 15%,#ecebe4);animation:specialist-reveal .55s ease-out backwards;transition:transform .22s,box-shadow .22s,border-color .22s}
+.team-static-grid>.team-card:nth-child(3n+2){animation-delay:.07s}
+.team-static-grid>.team-card:nth-child(3n){animation-delay:.14s}
+.team-static-grid>.team-card:last-child:nth-child(3n+1){grid-column:2}
+.team-static-grid>.team-card:only-child{grid-column:2;justify-self:center;max-width:330px}
+.team-static-grid>.team-card:hover{transform:translateY(-5px);border-color:var(--specialty-accent);box-shadow:0 16px 34px #26304b16}
+.team-static-grid .team-photo{height:330px;background:var(--specialty-soft)}
+.team-static-grid .team-info{min-height:80px;padding:15px 18px}
+.team-static-grid .team-info h3{color:var(--ink);font-size:16px}
+.team-static-grid .team-info p{color:var(--specialty-accent);font-size:12px;font-weight:700}
+.specialty-psicologia .team-static-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:780px;margin-inline:auto}
+@keyframes specialist-reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.specialty-testimonials{background:#fff}
+.specialty-testimonials .section-heading h2{margin:0}
+.testimonial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
+.specialty-testimonial{display:flex;flex-direction:column;margin:0;padding:25px 27px;border:1px solid #ece8ee;border-top:4px solid var(--specialty-accent);border-radius:22px;background:var(--specialty-wash);box-shadow:0 9px 26px #26304b09}
+.specialty-testimonial .estrellas{margin-bottom:13px;color:var(--cas-orange);font-size:16px;letter-spacing:.12em}
+.specialty-testimonial .comentario{flex:1;margin:0;color:#4f586b;font-size:13px;line-height:1.85;font-style:normal}
+.specialty-testimonial .autor{margin-top:19px;padding-top:14px;border-color:#e8e1eb}
+.specialty-testimonial .autor h4{margin:0;color:var(--specialty-accent);font:800 12px Nunito,sans-serif}
+.specialty-testimonial .autor span{display:none}
+.specialty-page .floating-booking{z-index:80}
+@media(max-width:900px){.specialty-hero{grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:28px;min-height:500px;padding:34px}.specialty-visual>img{height:340px}.specialty-focus-card{gap:30px}.specialty-focus-image img{height:320px}}
+@media(max-width:900px){.team-static-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.team-static-grid>.team-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:min(100%,360px)}.team-static-grid>.team-card:only-child{grid-column:1/-1}.specialty-psicologia .team-static-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.specialty-hero{grid-template-columns:1fr;width:calc(100% - 34px);gap:25px;margin-top:16px;padding:28px 23px 32px;border-radius:26px}.specialty-copy h1{font-size:42px}.specialty-description{font-size:13px}.specialty-note{margin-top:25px}.specialty-visual{width:min(100%,460px);margin:0 auto;padding-left:15px}.specialty-visual>img{height:300px}.specialty-visual:before{left:28px}.specialty-focus{padding-top:48px;padding-bottom:48px}.specialty-focus-card{grid-template-columns:1fr;gap:23px;padding:15px;border-radius:24px}.specialty-focus-image img{height:250px}.specialty-focus-copy{padding:4px 7px 10px}.specialty-focus-copy h2{font-size:31px}.specialty-focus-copy>p:not(.eyebrow){font-size:13px}.specialty-team{padding-top:62px;padding-bottom:58px}.team-static-grid{grid-template-columns:1fr;max-width:360px;margin-inline:auto}.team-static-grid>.team-card:last-child:nth-child(odd),.team-static-grid>.team-card:only-child{grid-column:1;width:100%}.team-static-grid>.team-card:last-child:nth-child(3n+1){grid-column:1}.specialty-psicologia .team-static-grid{grid-template-columns:1fr;max-width:360px}.team-static-grid .team-photo{height:310px}.testimonial-grid{grid-template-columns:1fr}.specialty-testimonial{padding:21px}.specialty-testimonial .comentario{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.specialty-hero *, .specialty-focus-card *, .specialty-testimonial{scroll-behavior:auto;transition:none!important}.team-static-grid>.team-card{animation:none;opacity:1;transition:none}}
